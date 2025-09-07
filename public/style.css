@@ -1,0 +1,55 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #1e2a38;
+    color: #fff;
+    margin: 0;
+    padding: 0;
+}
+#app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 40px;
+}
+.board {
+    display: grid;
+    grid-template-columns: repeat(10, 32px);
+    grid-template-rows: repeat(10, 32px);
+    gap: 2px;
+    margin: 20px;
+    background: #233047;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px #0006;
+}
+.cell {
+    width: 32px;
+    height: 32px;
+    background: #3a4a5a;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.cell.ship {
+    background: #4caf50;
+}
+.cell.hit {
+    background: #e53935;
+}
+.cell.miss {
+    background: #90a4ae;
+}
+.cell.bomb {
+    background: #fbc02d;
+}
+#controls {
+    margin: 20px;
+    display: flex;
+    gap: 20px;
+}
+#status {
+    margin: 10px;
+    font-size: 1.2em;
+}
