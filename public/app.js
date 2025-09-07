@@ -10,6 +10,7 @@ import('./game.js').then(() => {
 	let ws;
 	let myTurn = false;
 	let myPlayerIdx = null;
+	let gameId = null;
 
 	function connectWebSocket() {
 		ws = new WebSocket(`ws://${window.location.hostname}:3001`);
@@ -23,6 +24,7 @@ import('./game.js').then(() => {
 				renderBoards();
 			} else if (msg.type === 'start') {
 				// Save our player index
+				gameId = msg.gameId;
 				myPlayerIdx = msg.player;
 				gamePhase = 'placement';
 				renderBoards();
@@ -56,13 +58,21 @@ import('./game.js').then(() => {
 
 	function renderBoards() {
 		app.innerHTML = '';
-		statusDiv = document.createElement('div');
+
+		// Game title
+		const gameTitle = document.createElement('h1');
+		gameTitle.textContent = 'Battleship Game' + (gameId ? ' (' + gameId + ')' : '');
+		app.appendChild(gameTitle);
+
+		// status
+        statusDiv = document.createElement('div');
 		statusDiv.id = 'status';
 		app.appendChild(statusDiv);
 
 		// Player board
 		const playerTitle = document.createElement('h2');
-		playerTitle.textContent = 'Your Board';
+		var playerNumber = myPlayerIdx !== null ? myPlayerIdx + 1 : playerNumber;
+		playerTitle.textContent = 'Your Board' + (playerNumber ? ' (Player '+playerNumber+')' : '');
 		app.appendChild(playerTitle);
 		const playerBoardDiv = renderBoard(playerBoard, true);
 		app.appendChild(playerBoardDiv);

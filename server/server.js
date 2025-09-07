@@ -9,6 +9,7 @@ let games = [];
 
 function createGame(player1, player2) {
 	const game = {
+		id: games.length + 1,
 		players: [player1, player2],
 		boards: [null, null], // Ship placements
 		turn: 0, // 0 or 1
@@ -19,8 +20,8 @@ function createGame(player1, player2) {
 	player2.game = game;
 	player1.playerIdx = 0;
 	player2.playerIdx = 1;
-	player1.send(JSON.stringify({ type: 'start', player: 0 }));
-	player2.send(JSON.stringify({ type: 'start', player: 1 }));
+	player1.send(JSON.stringify({ type: 'start', player: 0, gameId: game.id }));
+	player2.send(JSON.stringify({ type: 'start', player: 1, gameId: game.id }));
 }
 
 wss.on('connection', (ws) => {
